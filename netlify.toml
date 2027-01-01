@@ -1,0 +1,16 @@
+# Netlify build settings.
+# public/ is the only folder that is published on the web, so .env, api/ and lib/
+# are never served. Functions in netlify/functions/ run on the server.
+
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# The site calls /api/send-letter; route it to the Netlify function.
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200

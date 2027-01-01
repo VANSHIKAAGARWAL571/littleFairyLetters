@@ -1,0 +1,6 @@
+# Secrets: never commit these
+.env
+
+# Dependencies and local junk
+node_modules/
+.DS_Store

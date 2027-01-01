@@ -1,0 +1,13 @@
+{
+  "name": "enchanted-letter-garden",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A pastel fairy garden where visitors write a letter and receive it as a PDF by email.",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node dev-server.js",
+    "check": "node --check public/app.js && node --check public/music.js && node --check lib/pdf.js && node --check api/send-letter.js && node --check netlify/functions/send-letter.js && node --check dev-server.js"
+  }
+}
